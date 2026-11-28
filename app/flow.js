@@ -257,12 +257,12 @@ export function moneyFlow(result, plan) {
       <div class="flow-head-copy">
         <p class="kicker">The sample month, in motion</p>
         <h2 id="flow-title">Follow the money to its shelf.</h2>
-        <p class="flow-lede">One month of take-home, split until nothing is loose. Hover a stream, or tab to it, to read the amount and its share.</p>
+        <p class="flow-lede">One month of take-home, split until nothing is loose. Each stream carries its amount and its share.</p>
       </div>
       <div class="flow-readout" id="flow-readout" aria-live="polite">
         <span class="flow-readout-label" id="flow-readout-label">Left over</span>
         <strong class="flow-readout-value" id="flow-readout-value">${money(model.left)}</strong>
-        <span class="flow-readout-note" id="flow-readout-note">${pct(model.shares.left, 1)} of take-home, before it is given a job. Hover or tab a stream.</span>
+        <span class="flow-readout-note" id="flow-readout-note">${pct(model.shares.left, 1)} of take-home, before it is given a job.</span>
       </div>
     </div>
     <figure class="flow-figure" aria-labelledby="flow-title">
@@ -287,7 +287,7 @@ const DEFAULT_COPY = (model) => ({
   left: {
     label: 'Left over',
     value: model.left,
-    note: `${pct(model.shares.left, 1)} of take-home, before it is given a job. ${money(model.emergency)} goes to the emergency fund and ${money(model.goal)} to ${model.goalName.toLowerCase()}.`,
+    note: `${pct(model.shares.left, 1)} of take-home, before it is given a job. It is the only stream that moves on.`,
   },
   fixed: {
     label: 'Fixed costs',
