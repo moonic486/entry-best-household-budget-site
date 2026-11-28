@@ -241,3 +241,24 @@ export function ringGauge(progress, options = {}) {
     <text class="ring-label" x="${cx}" y="${cy + 28}" text-anchor="middle">${esc(options.centerLabel ?? 'of target')}</text>
   </svg>`;
 }
+
+/** A small progress ring for a sinking fund: one track, one arc, two labels. */
+export function miniRing(progress, options = {}) {
+  const size = options.size ?? 120;
+  const stroke = options.stroke ?? 11;
+  const radius = (size - stroke) / 2 - 1;
+  const cx = size / 2;
+  const cy = size / 2;
+  const circumference = 2 * Math.PI * radius;
+  const clamped = Math.max(0, Math.min(100, Number.isFinite(progress) ? progress : 0));
+  const length = (clamped / 100) * circumference;
+  return `<svg class="chart chart-mini-ring" viewBox="0 0 ${size} ${size}" role="img"
+    aria-label="${esc(options.ariaLabel ?? `Progress ${clamped.toFixed(0)} percent`)}">
+    <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${options.track ?? 'var(--track)'}" stroke-width="${stroke}"></circle>
+    <circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${options.color ?? 'var(--cobalt)'}"
+      stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${length.toFixed(2)} ${(circumference - length).toFixed(2)}"
+      transform="rotate(-90 ${cx} ${cy})"></circle>
+    <text class="mini-ring-value" x="${cx}" y="${cy + 1}" text-anchor="middle">${esc(options.centerValue ?? `${clamped.toFixed(0)}%`)}</text>
+    <text class="mini-ring-label" x="${cx}" y="${cy + 17}" text-anchor="middle">${esc(options.centerLabel ?? 'funded')}</text>
+  </svg>`;
+}

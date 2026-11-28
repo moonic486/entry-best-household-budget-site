@@ -26,6 +26,17 @@
       <a href="#/plan" data-nav="plan">Plan</a>
       <a href="#/breakdown" data-nav="breakdown">Breakdown</a>
       <a href="#/goals" data-nav="goals">Goals</a>
+      <div class="nav-tool">
+        <button class="nav-tool-trigger" type="button" id="tools-trigger" aria-expanded="false" aria-controls="tools-panel" data-nav="tools">
+          Tools
+          <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <div class="nav-tool-panel" id="tools-panel" hidden>
+          <p class="nav-tool-kicker">Two smaller shelves</p>
+          <a href="#/debt"><span class="nt-num">04</span><span class="nt-copy"><strong>Debt payoff</strong><em>Snowball or avalanche, with two stacked curves</em></span><span class="nt-arrow" aria-hidden="true">→</span></a>
+          <a href="#/sinking"><span class="nt-num">05</span><span class="nt-copy"><strong>Sinking funds</strong><em>Yearly bills divided by twelve, month by month</em></span><span class="nt-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
       <a href="#/insights" data-nav="insights">Data</a>
       <a href="#/method" data-nav="method">Method</a>
     </nav>
@@ -69,6 +80,8 @@
       <a href="#/plan">Plan the month</a>
       <a href="#/breakdown">See the shape</a>
       <a href="#/goals">Build the cushion</a>
+      <a href="#/debt">Order the debt payoff</a>
+      <a href="#/sinking">Divide the yearly bills</a>
     </div>
     <div class="foot-col">
       <h2>Read</h2>
@@ -115,8 +128,10 @@
       <a href="#/plan" data-nav="plan"><span>02</span>Plan</a>
       <a href="#/breakdown" data-nav="breakdown"><span>03</span>Breakdown</a>
       <a href="#/goals" data-nav="goals"><span>04</span>Goals</a>
-      <a href="#/insights" data-nav="insights"><span>05</span>Data</a>
-      <a href="#/method" data-nav="method"><span>06</span>Method</a>
+      <a href="#/debt" data-nav="debt"><span>05</span>Debt payoff</a>
+      <a href="#/sinking" data-nav="sinking"><span>06</span>Sinking funds</a>
+      <a href="#/insights" data-nav="insights"><span>07</span>Data</a>
+      <a href="#/method" data-nav="method"><span>08</span>Method</a>
     </nav>
     <button class="menu-search" type="button" id="menu-search">Search pages, lines and figures</button>
     <p class="menu-foot">A private household budget. The plan lives in this browser, never on a server.</p>

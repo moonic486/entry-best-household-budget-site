@@ -8,6 +8,8 @@ const SEARCH_ITEMS = [
   { kind: 'Page', name: 'Plan the month', note: 'Income, fixed costs, flexible spending', href: '#/plan', keywords: 'budget ledger income fixed flexible edit' },
   { kind: 'Page', name: 'Breakdown', note: 'Donut, shelf bars, filters and national trend', href: '#/breakdown', keywords: 'chart category shares compare' },
   { kind: 'Page', name: 'Goals', note: 'Emergency fund and a named goal', href: '#/goals', keywords: 'saving savings cushion emergency fund target' },
+  { kind: 'Page', name: 'Debt payoff', note: 'Snowball vs avalanche, month by month', href: '#/debt', keywords: 'debt credit card loan interest snowball avalanche payoff minimum balance apr' },
+  { kind: 'Page', name: 'Sinking funds', note: 'Yearly bills divided by twelve', href: '#/sinking', keywords: 'sinking fund annual yearly insurance travel repairs christmas holiday set aside months' },
   { kind: 'Page', name: 'Data', note: 'Five sourced national figures', href: '#/insights', keywords: 'statistics census bls bea cpi income' },
   { kind: 'Page', name: 'Method and sources', note: 'Arithmetic, definitions, source register', href: '#/method', keywords: 'source method formula privacy' },
   { kind: 'Category', name: 'Housing', note: 'Rent or mortgage · plan line', href: '#/plan#in-housing', keywords: 'rent mortgage roof shelter housing' },
@@ -24,6 +26,8 @@ const SEARCH_ITEMS = [
   { kind: 'Tool', name: 'What-if scenarios', note: 'Rent, inflation and takeaway, compared', href: '#/plan#scenarios', keywords: 'scenario simulate rent inflation takeout what if' },
   { kind: 'Tool', name: 'Export plan (CSV)', note: 'Download the ledger as a spreadsheet', href: '#/plan#plan-tools', keywords: 'csv download export spreadsheet file' },
   { kind: 'Tool', name: 'Print the plan', note: 'A paper copy without the chrome', href: '#/plan#plan-tools', keywords: 'print paper pdf' },
+  { kind: 'Tool', name: 'Compare snowball and avalanche', note: 'Two stacked payoff curves and the interest each costs', href: '#/debt', keywords: 'snowball avalanche debt payoff compare curve interest' },
+  { kind: 'Tool', name: 'Tick a sinking-fund month', note: 'Mark a month already set aside', href: '#/sinking', keywords: 'sinking fund month tick progress ring yearly bill' },
   { kind: 'Figure', name: 'Median household income', note: '$87,460 · 2025 · Census', href: '#/insights', keywords: 'income median census 87460' },
   { kind: 'Figure', name: 'US personal saving rate', note: '5.4% · 2025 · BEA', href: '#/insights', keywords: 'saving savings rate bea 5.4' },
   { kind: 'Figure', name: 'CPI, December to December', note: '2.7% · 2025 · BLS', href: '#/insights', keywords: 'inflation cpi prices bls 2.7' },
@@ -54,6 +58,9 @@ export function mountChrome() {
   const menuDialog = document.getElementById('menu-dialog');
   const menuTrigger = document.getElementById('menu-trigger');
   const menuClose = document.getElementById('menu-close');
+  const toolsTrigger = document.getElementById('tools-trigger');
+  const toolsPanel = document.getElementById('tools-panel');
+  const toolsWrap = toolsTrigger?.closest('.nav-tool');
 
   let results = [];
   let selected = 0;
@@ -62,6 +69,20 @@ export function mountChrome() {
   const setExpanded = (open) => {
     searchTrigger?.setAttribute('aria-expanded', String(open));
     mobileSearch?.setAttribute('aria-expanded', String(open));
+  };
+
+  const closeTools = () => {
+    if (!toolsPanel || toolsPanel.hidden) return;
+    toolsPanel.hidden = true;
+    toolsTrigger?.setAttribute('aria-expanded', 'false');
+  };
+
+  const openTools = () => {
+    if (!toolsPanel) return;
+    closeSearch();
+    closeMenu();
+    toolsPanel.hidden = false;
+    toolsTrigger?.setAttribute('aria-expanded', 'true');
   };
 
   const choose = (index) => {
@@ -104,6 +125,7 @@ export function mountChrome() {
   const openSearch = (trigger) => {
     if (!searchDialog || searchDialog.open) return;
     lastTrigger = trigger ?? document.activeElement;
+    closeTools();
     if (menuDialog?.open) menuDialog.close();
     searchDialog.showModal();
     setExpanded(true);
@@ -120,6 +142,7 @@ export function mountChrome() {
   const openMenu = (trigger) => {
     if (!menuDialog || menuDialog.open) return;
     lastTrigger = trigger ?? document.activeElement;
+    closeTools();
     menuDialog.showModal();
     menuTrigger?.setAttribute('aria-expanded', 'true');
     menuTrigger?.setAttribute('aria-label', 'Close menu');
@@ -186,6 +209,15 @@ export function mountChrome() {
     if (index !== selected) choose(index);
   });
 
+  toolsTrigger?.addEventListener('click', () => {
+    if (toolsPanel?.hidden) openTools();
+    else closeTools();
+  });
+  toolsPanel?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeTools));
+  toolsWrap?.addEventListener('focusout', (event) => {
+    if (!event.relatedTarget || !toolsWrap.contains(event.relatedTarget)) closeTools();
+  });
+
   menuTrigger?.addEventListener('click', () => openMenu(menuTrigger));
   menuClose?.addEventListener('click', closeMenu);
   menuDialog?.addEventListener('click', (event) => {
@@ -202,6 +234,12 @@ export function mountChrome() {
     window.setTimeout(() => openSearch(menuTrigger), 40);
   });
 
+  document.addEventListener('click', (event) => {
+    if (!toolsPanel || toolsPanel.hidden) return;
+    if (toolsWrap?.contains(event.target)) return;
+    closeTools();
+  });
+
   document.addEventListener('keydown', (event) => {
     const target = event.target;
     const typing = target instanceof HTMLElement && (target.matches('input, textarea, select') || target.isContentEditable);
@@ -212,8 +250,11 @@ export function mountChrome() {
       if (searchDialog?.open || menuDialog?.open) return;
       event.preventDefault();
       openSearch(searchTrigger);
+    } else if (event.key === 'Escape' && toolsPanel && !toolsPanel.hidden) {
+      closeTools();
+      toolsTrigger?.focus();
     }
   });
 
-  return { closeAll: () => { closeSearch(); closeMenu(); } };
+  return { closeAll: () => { closeSearch(); closeMenu(); closeTools(); } };
 }

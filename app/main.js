@@ -1,5 +1,7 @@
 // The router. Five tools and a method page, all on hash routes, all rendered
 // from the same plan. No build step and no request after index.html loads.
+import { debtView, mountDebt } from './views/debt.js';
+import { sinkingView, mountSinking } from './views/sinking.js';
 import { homeView, mountHome } from './views/home.js';
 import { planView, mountPlan } from './views/plan.js';
 import { breakdownView, mountBreakdown } from './views/breakdown.js';
@@ -18,6 +20,8 @@ const routes = {
   '/plan': { view: planView, mount: mountPlan, title: 'Plan the month', nav: 'plan' },
   '/breakdown': { view: breakdownView, mount: mountBreakdown, title: 'Where the money sits', nav: 'breakdown' },
   '/goals': { view: goalsView, mount: mountGoals, title: 'Build the cushion', nav: 'goals' },
+  '/debt': { view: debtView, mount: mountDebt, title: 'Order the debt payoff', nav: 'debt' },
+  '/sinking': { view: sinkingView, mount: mountSinking, title: 'Divide the yearly bills', nav: 'sinking' },
   '/insights': { view: insightsView, title: 'The data', nav: 'insights' },
   '/method': { view: methodView, title: 'Method and sources', nav: 'method' },
 };
@@ -34,7 +38,7 @@ function parseHash() {
 
 function setActive(nav) {
   document.querySelectorAll('[data-nav]').forEach((link) => {
-    const active = link.dataset.nav === nav;
+    const active = link.dataset.nav === nav || (link.dataset.nav === 'tools' && (nav === 'debt' || nav === 'sinking'));
     link.classList.toggle('is-active', active);
     if (active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -45,7 +49,7 @@ function missingView() {
   return `<section class="missing">
     <p class="kicker">404</p>
     <h1>That shelf is empty.</h1>
-    <p>The page you followed does not exist. The plan, the breakdown, the cushion and the data are all still here.</p>
+    <p>The page you followed does not exist. The plan, the breakdown, the cushion, the debt shelf and the data are all still here.</p>
     <div class="hero-actions">
       <a class="button button-primary" href="#/plan">Plan the month ${arrow()}</a>
       <a class="text-link" href="#/">Back home</a>

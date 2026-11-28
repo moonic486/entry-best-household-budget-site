@@ -64,8 +64,8 @@ export function goalsView() {
   return `${pageIntro(
     'The cushion',
     'Save for the month that goes wrong.',
-    `An emergency fund is not a generic number of months; it is your own essential costs, held somewhere you can reach.
-     Hutch sizes it from the ledger, then lets you decide how fast to get there.`,
+    `An emergency fund is your own essential costs, held somewhere you can reach. Hutch sizes it from the ledger,
+     then you decide how fast to get there.`,
     `<div class="page-intro-links"><a href="#/plan">Adjust the ledger ${arrow()}</a><a href="#/method">How essentials are counted ${arrow()}</a></div>`,
   )}
   <section class="goals-grid">

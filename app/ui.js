@@ -5,8 +5,8 @@ import { money, pct } from './format.js';
 export const escape = (value) =>
   String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
-export function pageIntro(kicker, title, lede, extra = '') {
-  return `<header class="page-intro">
+export function pageIntro(kicker, title, lede, extra = '', className = '') {
+  return `<header class="page-intro${className ? ` ${className}` : ''}">
     <p class="kicker">${escape(kicker)}</p>
     <h1>${title}</h1>
     <div class="page-intro-row">

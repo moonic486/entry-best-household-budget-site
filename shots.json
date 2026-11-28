@@ -1,6 +1,6 @@
 [
   { "file": "1-home.png", "path": "#/", "viewport": { "width": 1280, "height": 1280 }, "note": "Home hero and the money stream" },
-  { "file": "2-plan.png", "path": "#/plan", "viewport": { "width": 1280, "height": 900 } },
-  { "file": "3-breakdown.png", "path": "#/breakdown", "viewport": { "width": 1280, "height": 900 } },
-  { "file": "4-goals-phone.png", "path": "#/goals", "viewport": { "width": 390, "height": 844 } }
+  { "file": "2-plan.png", "path": "#/plan", "viewport": { "width": 1280, "height": 900 }, "note": "The live monthly ledger" },
+  { "file": "3-debt-payoff.png", "path": "#/debt", "viewport": { "width": 1280, "height": 900 }, "note": "Debt payoff workbench: snowball and avalanche stacked curves" },
+  { "file": "4-goals-phone.png", "path": "#/goals", "viewport": { "width": 390, "height": 844 }, "note": "Goals at a phone's size" }
 ]

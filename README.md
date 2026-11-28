@@ -8,19 +8,23 @@
 
 ## Pages
 
-- **Home** (`#/`) — the idea, a live sample household with a trim lever, a hand-drawn money stream from take-home to savings and goals, the national ledger, and a table of contents.
+- **Home** (`#/`) — the idea, a live sample household with a trim lever, a hand-drawn money stream from take-home to savings and goals, two tool cards, the national ledger, and a table of contents.
 - **Plan** (`#/plan`) — take-home income, seven fixed lines and six flexible lines. Every keystroke updates the leftover, savings rate, donut, housing check and yearly view. Three what-if cards (rent +10%, prices +3%, fewer takeouts) compare before and after live, with one-click reset. Export CSV and Print are real; the plan saves to this browser.
 - **Breakdown** (`#/breakdown`) — hand-written SVG donut, shelf bars and a monthly saving-rate trend. Filter by fixed, flexible, need or want; sort; toggle US average markers; compare with the BLS spending composition.
 - **Goals** (`#/goals`) — an emergency fund sized to your essentials (3–12 month slider), plus a named goal with target, saved, monthly contribution and a projected date. All controls are live and linked to the plan.
+- **Debt payoff** (`#/debt`) — two to four balances with APR and minimums, and an extra monthly payment. Snowball and avalanche are simulated month by month; two stacked SVG curves share a scale, hover or arrow keys read a month, and the verdict names the cheaper order, the interest saved against minimums and the clear date.
+- **Sinking funds** (`#/sinking`) — three to six yearly bills divided by twelve, each with an editable amount, a progress ring and twelve month checkboxes. A summary band totals the monthly set-aside, the year's commitments and what is still unfunded.
 - **Data** (`#/insights`) — five sourced national figures with charts: median household income, the personal saving rate, CPI, renter cost burden and average consumer spending.
 - **Method** (`#/method`) — every formula, what counts as essential, the full source register, limits and privacy.
 
-Every page is linked from the masthead, footer, home contents and in-page links. Search (`/` or Ctrl/Cmd-K) covers pages, plan lines, tools and published figures; the phone menu is a six-page sheet. The site works at 1280px and at 390px, with a skip link, visible focus, keyboard-readable stream ribbons and a print stylesheet.
+Every page is linked from the masthead, footer, home contents and in-page links; the two tools also sit behind the masthead's **Tools** disclosure, in the footer and on two home-page cards. Search (`/` or Ctrl/Cmd-K) covers pages, plan lines, tools and published figures; the phone menu is an eight-page sheet. The site works at 1280px and at 390px, with a skip link, visible focus, keyboard-readable stream ribbons and a print stylesheet.
 
 ## Keyboard and paper
 
 - `Tab` reaches the skip link, the wordmark, every page and tool, the trim lever and each stream ribbon.
+- `Tools` opens a disclosure under the masthead; Escape or an outside click closes it.
 - `/` or `Ctrl/Cmd-K` opens search; arrow keys choose, Enter opens, Escape closes.
+- On the debt page, each payoff curve is a focus stop; arrow keys move the month cursor and update the readout.
 - Each stream ribbon is a focus stop; arrow keys move between streams and the readout updates.
 - On the plan page, **Export CSV** downloads `hutch-plan-YYYY-MM-DD.csv`; **Print** opens the browser's print dialog with the quiet plan layout.
 
@@ -59,7 +63,7 @@ The full register, retrieval date and limits are on `#/method`. The 2015–2023 
 | | |
 |---|---|
 | ![Home and the money stream](screenshots/1-home.png) | ![Plan the month](screenshots/2-plan.png) |
-| ![Breakdown](screenshots/3-breakdown.png) | ![Goals on a phone](screenshots/4-goals-phone.png) |
+| ![Debt payoff curves](screenshots/3-debt-payoff.png) | ![Goals on a phone](screenshots/4-goals-phone.png) |
 
 ## Licence
 

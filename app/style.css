@@ -5550,3 +5550,2175 @@ select:hover {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Round three: the debt shelf, the yearly shelf and the tools entry
+   ========================================================================== */
+
+/* the Tools item in the masthead */
+.nav-tool {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.nav-tool-trigger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 26px 0 24px;
+  font-size: 13.5px;
+  letter-spacing: .005em;
+  color: var(--ink-soft);
+  transition: color .15s, border-color .15s;
+}
+
+.nav-tool-trigger svg {
+  width: 9px;
+  height: 7px;
+  margin-top: 1px;
+  transition: transform .15s var(--ease);
+}
+
+.nav-tool-trigger:hover {
+  color: var(--cobalt);
+}
+
+.nav-tool-trigger.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--tangerine);
+}
+
+.nav-tool-trigger[aria-expanded="true"] {
+  color: var(--ink);
+}
+
+.nav-tool-trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.nav-tool-panel {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  z-index: 80;
+  width: 346px;
+  padding: 8px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 7px 7px 0 rgb(var(--cobalt-rgb) / .12);
+}
+
+.nav-tool-panel[hidden] {
+  display: none;
+}
+
+.nav-tool-kicker {
+  margin: 0;
+  padding: 6px 9px 8px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.nav-tool-panel a {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 18px;
+  gap: 9px;
+  align-items: start;
+  padding: 11px 9px 10px;
+  border-bottom: 1px solid var(--rule);
+  transition: background .14s;
+}
+
+.nav-tool-panel a:last-child {
+  border-bottom: 0;
+}
+
+.nav-tool-panel a:hover {
+  background: var(--wall);
+}
+
+.nt-num {
+  padding-top: 2px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--cobalt);
+}
+
+.nt-copy strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.nt-copy em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.nt-arrow {
+  justify-self: end;
+  color: var(--cobalt);
+  font-size: 14px;
+}
+
+/* the tools entry on the home page */
+.tool-shelf {
+  margin-top: 64px;
+  margin-bottom: 56px;
+  padding-top: 30px;
+  border-top: 2px solid var(--ink);
+}
+
+.tool-shelf-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 360px);
+  gap: 36px;
+  align-items: end;
+}
+
+.tool-shelf h2 {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3.2vw, 42px);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+
+.tool-shelf-note {
+  margin: 0 0 3px;
+  padding-left: 18px;
+  border-left: 1px solid var(--rule-strong);
+  max-width: 44ch;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 228px;
+  padding: 18px 20px 16px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-top: 3px solid var(--cobalt);
+  border-radius: 2px;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+
+.tool-card-sinking {
+  border-top-color: var(--tangerine);
+}
+
+.tool-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0 var(--citrus);
+}
+
+.tool-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.tool-num {
+  padding-top: 3px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--cobalt);
+}
+
+.tool-glyph {
+  width: 148px;
+  height: 46px;
+  max-width: 52%;
+  overflow: visible;
+}
+
+.tool-card-copy h3 {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 31px;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+
+.tool-card-copy p {
+  margin: 8px 0 0;
+  max-width: 46ch;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.tool-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.tool-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.tool-card:hover .icon-arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- the debt shelf ---------- */
+
+.debt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(330px, .76fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.debt-ledger {
+  min-width: 0;
+  padding: 20px 22px 16px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.debt-ledger-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 10px;
+}
+
+.debt-ledger-head h2 {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 29px;
+  line-height: 1.02;
+  letter-spacing: -.03em;
+}
+
+.debt-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.debt-columns-head,
+.debt-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 1.25fr) minmax(78px, .8fr) minmax(60px, .62fr) minmax(70px, .72fr) 24px;
+  gap: 8px;
+  align-items: center;
+}
+
+.debt-columns-head {
+  padding: 5px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+
+.debt-columns-head span:nth-child(n+2):nth-child(-n+4) {
+  text-align: right;
+}
+
+.debt-row {
+  min-height: 46px;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.debt-name {
+  min-width: 0;
+}
+
+.debt-name input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  padding: 6px 0;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.debt-name input:focus {
+  outline: none;
+  border-bottom-color: var(--cobalt);
+}
+
+.debt-field {
+  min-width: 0;
+}
+
+.debt-field .money-field {
+  width: 100%;
+  justify-content: flex-end;
+  padding: 0 2px;
+  border-bottom: 1px solid transparent;
+}
+
+.debt-field .money-field:focus-within {
+  border-bottom-color: var(--cobalt);
+}
+
+.debt-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 0;
+  font-size: 13px;
+  text-align: right;
+}
+
+.debt-suffix {
+  padding-left: 2px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.debt-remove,
+.sf-remove {
+  width: 24px;
+  height: 30px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  padding: 0;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.debt-remove:hover:not(:disabled),
+.sf-remove:hover:not(:disabled) {
+  color: var(--tangerine);
+  background: var(--track);
+}
+
+.debt-remove:disabled,
+.sf-remove:disabled {
+  opacity: .22;
+  cursor: default;
+}
+
+.text-button:disabled,
+.tool-button:disabled {
+  opacity: .38;
+  cursor: default;
+  color: var(--muted);
+  border-color: var(--rule);
+}
+
+.text-button:disabled:hover {
+  color: var(--muted);
+  border-color: var(--rule);
+}
+
+.debt-extra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+  padding: 10px 0 4px;
+  border-top: 2px solid var(--ink);
+}
+
+.debt-extra-copy label {
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.debt-extra-copy p {
+  margin: 3px 0 0;
+  max-width: 40ch;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.debt-extra .money-field input {
+  width: 104px;
+  font-size: 16px;
+}
+
+.debt-extra-range {
+  margin-top: 2px;
+}
+
+.debt-extra-range .range-scale {
+  margin-top: -3px;
+}
+
+.debt-ledger-note {
+  margin: 8px 0 0;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.debt-verdict {
+  position: sticky;
+  top: 96px;
+  min-width: 0;
+  padding: 22px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+  box-shadow: 8px 8px 0 var(--citrus);
+}
+
+.debt-verdict .kicker {
+  color: var(--citrus);
+}
+
+.debt-verdict .kicker::before {
+  background: var(--citrus);
+}
+
+.debt-verdict h2 {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  color: var(--paper);
+}
+
+.debt-sentence {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgb(var(--paper-rgb) / .72);
+}
+
+.debt-score {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: end;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgb(var(--paper-rgb) / .22);
+}
+
+.debt-score-main span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--citrus);
+}
+
+.debt-score-main strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 48px;
+  line-height: .9;
+  letter-spacing: -.045em;
+  color: var(--paper);
+}
+
+.debt-score-main em {
+  display: block;
+  margin-top: 3px;
+  font-style: normal;
+  font-size: 9.5px;
+  color: rgb(var(--paper-rgb) / .6);
+}
+
+.debt-score-side {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: right;
+}
+
+.debt-score-side strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--citrus);
+}
+
+.debt-score-side span {
+  font-size: 9px;
+  color: rgb(var(--paper-rgb) / .6);
+}
+
+.debt-race {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgb(var(--paper-rgb) / .22);
+}
+
+.debt-race-row + .debt-race-row {
+  margin-top: 8px;
+}
+
+.debt-race-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  color: rgb(var(--paper-rgb) / .68);
+}
+
+.debt-race-name em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 9px;
+}
+
+.debt-race-bar {
+  position: relative;
+  height: 16px;
+  margin-top: 4px;
+  background: rgb(var(--paper-rgb) / .12);
+}
+
+.debt-race-bar span {
+  display: block;
+  height: 100%;
+  background: rgb(var(--paper-rgb) / .32);
+  transition: width .3s var(--ease);
+}
+
+.debt-race-bar b {
+  position: absolute;
+  right: 4px;
+  top: 2px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 400;
+  color: rgb(var(--paper-rgb) / .8);
+}
+
+.debt-race-row.is-winner .debt-race-bar span {
+  background: var(--citrus);
+}
+
+.debt-race-row.is-winner .debt-race-bar b {
+  color: var(--ink);
+}
+
+.debt-saving {
+  margin: 10px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: rgb(var(--paper-rgb) / .78);
+}
+
+.debt-saving strong {
+  font-family: var(--mono);
+  font-weight: 400;
+  color: var(--citrus);
+}
+
+.debt-verdict-foot {
+  margin: 9px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid rgb(var(--paper-rgb) / .18);
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: rgb(var(--paper-rgb) / .55);
+}
+
+.debt-compare {
+  margin-top: 34px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+
+.debt-compare-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 32px;
+  align-items: end;
+}
+
+.debt-compare-head h2 {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+
+.debt-compare-head p:not(.kicker) {
+  margin: 8px 0 0;
+  max-width: 64ch;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.debt-compare-side {
+  padding-left: 18px;
+  border-left: 1px solid var(--rule-strong);
+  text-align: right;
+}
+
+.debt-total-label {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.debt-compare-side strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 36px;
+  line-height: .95;
+  letter-spacing: -.04em;
+}
+
+.debt-total-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.debt-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: 18px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.debt-legend-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.debt-legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+}
+
+.debt-legend-name {
+  max-width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.debt-legend-rate {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.debt-legend-list strong {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.debt-legend-note {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 9px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.debt-readout {
+  display: grid;
+  grid-template-columns: 184px minmax(0, 1fr);
+  gap: 2px 22px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.debt-readout-kicker {
+  grid-row: 1 / 3;
+  align-self: center;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--citrus);
+}
+
+.debt-readout strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+
+.debt-readout p {
+  margin: 4px 0 0;
+  max-width: 90ch;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: rgb(var(--paper-rgb) / .72);
+}
+
+.debt-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.debt-chart-card {
+  min-width: 0;
+  padding: 14px 14px 10px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.debt-chart-card.is-winner {
+  box-shadow: 5px 5px 0 var(--citrus);
+}
+
+.debt-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.debt-chart-kicker {
+  margin: 0;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.debt-chart-head h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.05;
+  letter-spacing: -.03em;
+}
+
+.debt-winner-tag {
+  padding: 2px 5px;
+  background: var(--citrus);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.debt-chart-figure {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.debt-chart-figure strong {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: .9;
+  letter-spacing: -.03em;
+}
+
+.debt-chart-figure span {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.debt-chart-wrap {
+  margin-top: 6px;
+  cursor: crosshair;
+}
+
+.debt-chart-wrap:focus-visible {
+  outline: 2px solid var(--tangerine);
+  outline-offset: 2px;
+}
+
+.debt-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.debt-axis {
+  font-family: var(--sans);
+  font-size: 8.5px;
+  fill: var(--muted);
+}
+
+.debt-clear-label {
+  font-family: var(--mono);
+  font-size: 8px;
+  fill: var(--tangerine-ink);
+}
+
+.debt-cursor[hidden] {
+  display: none;
+}
+
+.debt-cursor-line {
+  stroke-dasharray: 2 2;
+}
+
+.debt-chart-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.debt-compare-foot {
+  margin: 12px 0 0;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+/* ---------- the yearly shelf ---------- */
+
+.sf-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 132px minmax(260px, .85fr);
+  gap: 28px;
+  align-items: center;
+  margin-top: 24px;
+  padding: 22px 26px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+}
+
+.sf-summary .kicker {
+  color: var(--citrus);
+}
+
+.sf-summary .kicker::before {
+  background: var(--citrus);
+}
+
+.sf-summary-total {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 6px 0 0;
+}
+
+.sf-summary-total strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 54px;
+  line-height: .9;
+  letter-spacing: -.05em;
+  color: var(--paper);
+}
+
+.sf-summary-total span {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: rgb(var(--paper-rgb) / .6);
+}
+
+.sf-summary-note {
+  margin: 4px 0 0;
+  max-width: 38ch;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: rgb(var(--paper-rgb) / .65);
+}
+
+.sf-summary-ring {
+  width: 132px;
+  max-width: 100%;
+}
+
+.sf-summary-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+  border-left: 1px solid rgb(var(--paper-rgb) / .22);
+}
+
+.sf-summary-list > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px dotted rgb(var(--paper-rgb) / .25);
+}
+
+.sf-summary-list dt {
+  font-size: 10px;
+  color: rgb(var(--paper-rgb) / .65);
+}
+
+.sf-summary-list dd {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--paper);
+}
+
+.sf-shelf {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 2px solid var(--ink);
+}
+
+.sf-shelf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.sf-shelf-head h2 {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.02;
+  letter-spacing: -.035em;
+}
+
+.sf-shelf-head p:not(.kicker) {
+  margin: 5px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.sf-tools {
+  display: flex;
+  gap: 14px;
+}
+
+.sf-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.sf-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 18px 12px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
+.sf-card.is-complete {
+  box-shadow: 4px 4px 0 var(--citrus);
+}
+
+.sf-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sf-card-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.sf-name {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  padding: 0;
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.05;
+  letter-spacing: -.025em;
+  color: var(--ink);
+}
+
+.sf-name:focus {
+  outline: none;
+  border-bottom-color: var(--cobalt);
+}
+
+.sf-card-kicker {
+  margin: 3px 0 0;
+  font-size: 8.5px;
+  color: var(--muted);
+}
+
+.sf-card-body {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.sf-ring {
+  width: 116px;
+  max-width: 100%;
+}
+
+.sf-card-stats {
+  min-width: 0;
+}
+
+.sf-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--rule-strong);
+}
+
+.sf-stat span {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.sf-stat strong {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-amount {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 5px;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.sf-amount .money-field input {
+  width: 78px;
+  font-size: 12px;
+}
+
+.sf-months {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 3px;
+  margin-top: 10px;
+}
+
+.sf-month {
+  position: relative;
+  display: block;
+}
+
+.sf-month input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sf-month span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  color: var(--muted);
+  transition: background .14s, color .14s, border-color .14s;
+}
+
+.sf-month:hover span {
+  border-color: var(--ink-soft);
+  color: var(--ink);
+}
+
+.sf-month input:checked + span {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: var(--paper);
+}
+
+.sf-month input:focus-visible + span {
+  outline: 2px solid var(--tangerine);
+  outline-offset: 2px;
+}
+
+.sf-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule);
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.sf-card-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.sf-card-actions .text-button {
+  font-size: 9.5px;
+}
+
+/* ---------- closing note strips ---------- */
+
+.debt-note-strip,
+.sf-note-strip {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 44px;
+  margin-top: 48px;
+  padding-top: 26px;
+  border-top: 2px solid var(--ink);
+}
+
+.debt-note-strip h2,
+.sf-note-strip h2 {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3.1vw, 42px);
+  line-height: 1.02;
+  letter-spacing: -.03em;
+}
+
+.debt-note-copy p,
+.sf-note-copy p {
+  margin: 0 0 11px;
+  max-width: 64ch;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.debt-note-copy strong {
+  color: var(--ink);
+}
+
+/* ---------- round-three responsive ---------- */
+
+@media (max-width: 1120px) {
+  .nav-tool-panel {
+    right: auto;
+  }
+
+  .debt-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(310px, .85fr);
+    gap: 20px;
+  }
+
+  .sf-summary {
+    grid-template-columns: minmax(0, 1fr) 120px minmax(240px, .9fr);
+    gap: 22px;
+    padding: 20px 22px;
+  }
+}
+
+@media (max-width: 960px) {
+  .debt-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .debt-verdict {
+    position: static;
+    max-width: 640px;
+  }
+
+  .debt-compare-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .debt-legend {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .debt-legend-note {
+    max-width: none;
+  }
+
+  .sf-summary {
+    grid-template-columns: minmax(0, 1fr) 120px;
+  }
+
+  .sf-summary-list {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 20px;
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid rgb(var(--paper-rgb) / .22);
+  }
+
+  .tool-shelf-head {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tool-shelf-note {
+    padding-left: 0;
+    border-left: 0;
+    max-width: 60ch;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-tool {
+    display: none;
+  }
+
+  .tool-shelf {
+    margin-top: 42px;
+    margin-bottom: 34px;
+    padding-top: 22px;
+  }
+
+  .tool-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .tool-card {
+    min-height: 0;
+    padding: 16px 16px 14px;
+  }
+
+  .tool-card-copy h3 {
+    font-size: 28px;
+  }
+
+  .tool-card-foot {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .debt-layout {
+    margin-top: 16px;
+  }
+
+  .debt-ledger {
+    padding: 16px 16px 12px;
+  }
+
+  .debt-ledger-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .debt-ledger-head h2 {
+    font-size: 25px;
+  }
+
+  .debt-tools {
+    gap: 16px;
+    padding-top: 0;
+  }
+
+  .debt-tools .text-button {
+    min-height: 36px;
+  }
+
+  .debt-columns-head {
+    display: none;
+  }
+
+  .debt-row {
+    grid-template-columns: 1fr 1fr 1fr 28px;
+    grid-template-areas:
+      "name name name remove"
+      "balance apr min remove";
+    gap: 2px 8px;
+    padding: 8px 0;
+  }
+
+  .debt-name {
+    grid-area: name;
+  }
+
+  .debt-field:nth-of-type(2) {
+    grid-area: balance;
+  }
+
+  .debt-field:nth-of-type(3) {
+    grid-area: apr;
+  }
+
+  .debt-field:nth-of-type(4) {
+    grid-area: min;
+  }
+
+  .debt-remove {
+    grid-area: remove;
+    align-self: center;
+    width: 28px;
+    height: 44px;
+  }
+
+  .debt-field .money-field {
+    justify-content: flex-start;
+  }
+
+  .debt-field input {
+    text-align: left;
+    font-size: 12.5px;
+  }
+
+  .debt-field::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 8.5px;
+    color: var(--muted);
+    padding-left: 1px;
+  }
+
+  .debt-name input {
+    font-size: 14px;
+  }
+
+  .debt-extra {
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .debt-extra-copy p {
+    max-width: 26ch;
+  }
+
+  .debt-verdict {
+    padding: 18px;
+    box-shadow: 6px 6px 0 var(--citrus);
+  }
+
+  .debt-verdict h2 {
+    font-size: 28px;
+  }
+
+  .debt-score-main strong {
+    font-size: 42px;
+  }
+
+  .debt-compare {
+    margin-top: 28px;
+    padding-top: 18px;
+  }
+
+  .debt-compare-head p:not(.kicker) {
+    font-size: 12px;
+  }
+
+  .debt-compare-side {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 10px;
+    text-align: left;
+  }
+
+  .debt-readout {
+    grid-template-columns: 1fr;
+    gap: 2px;
+    padding: 11px 13px;
+  }
+
+  .debt-readout-kicker {
+    grid-row: auto;
+    margin-bottom: 2px;
+  }
+
+  .debt-readout strong {
+    font-size: 20px;
+  }
+
+  .debt-charts {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .debt-chart-card {
+    padding: 12px 12px 9px;
+  }
+
+  .debt-chart-head h3 {
+    font-size: 22px;
+  }
+
+  .debt-chart-foot {
+    font-size: 8.5px;
+  }
+
+  .debt-legend-list {
+    gap: 6px 14px;
+  }
+
+  .debt-note-strip,
+  .sf-note-strip {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 34px;
+    padding-top: 20px;
+  }
+
+  .sf-summary {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    gap: 12px 16px;
+    margin-top: 16px;
+    padding: 18px;
+  }
+
+  .sf-summary-total strong {
+    font-size: 44px;
+  }
+
+  .sf-summary-ring {
+    width: 104px;
+    justify-self: end;
+  }
+
+  .sf-summary-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 10px;
+    padding-top: 10px;
+  }
+
+  .sf-summary-list > div {
+    display: block;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .sf-summary-list dt {
+    font-size: 8.5px;
+    line-height: 1.3;
+  }
+
+  .sf-summary-list dd {
+    margin-top: 2px;
+    font-size: 11px;
+  }
+
+  .sf-shelf {
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+
+  .sf-shelf-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sf-shelf-head h2 {
+    font-size: 29px;
+  }
+
+  .sf-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .sf-card {
+    padding: 14px 15px 11px;
+  }
+
+  .sf-card-body {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sf-ring {
+    width: 104px;
+  }
+
+  .sf-months {
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+  }
+
+  .sf-month span {
+    height: 34px;
+  }
+
+  .sf-card-foot {
+    margin-top: 10px;
+  }
+
+  .sf-card-actions .text-button {
+    min-height: 30px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 390px) {
+  .tool-glyph {
+    display: none;
+  }
+
+  .debt-score {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .debt-score-side {
+    text-align: left;
+    flex-direction: row;
+    gap: 18px;
+  }
+
+  .sf-card-body {
+    grid-template-columns: 92px minmax(0, 1fr);
+  }
+
+  .sf-ring {
+    width: 92px;
+  }
+
+  .sf-card-actions {
+    gap: 8px;
+  }
+}
+
+/* the goals phone layout: the ring gets its own row, then the three figures */
+@media (max-width: 760px) {
+  .fund-panel,
+  .goal-panel {
+    padding: 18px;
+  }
+
+  .fund-head h2,
+  .goal-head h2 {
+    font-size: 26px;
+  }
+
+  .fund-target {
+    font-size: 28px;
+  }
+
+  .fund-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .fund-ring {
+    width: 150px;
+    max-width: 58%;
+    margin: 0 auto;
+  }
+
+  .fund-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 12px;
+  }
+
+  .fund-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    padding: 6px 0;
+  }
+
+  .fund-stat strong {
+    font-size: 13px;
+  }
+
+  .fund-stat span {
+    font-size: 9px;
+  }
+
+  .fund-copy {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+}
+
+/* the plan toolbar sits on the same baseline as the start-from label */
+@media (min-width: 761px) {
+  .plan-toolbar {
+    gap: 14px;
+  }
+
+  .plan-toolbar .select-label {
+    gap: 3px;
+  }
+}
+
+/* charts keep their own labels at phone width */
+@media (max-width: 760px) {
+  .debt-axis {
+    font-size: 8px;
+  }
+
+  .debt-clear-label {
+    font-size: 7.5px;
+  }
+}
+
+/* The debt page as a workbench: ledger and verdict on the left, the two
+   payoff curves stacked on the right. The whole tool fits one desktop view. */
+.page-intro-tool {
+  padding-top: 26px;
+  padding-bottom: 20px;
+}
+
+.page-intro-tool h1 {
+  max-width: 44ch;
+  font-size: clamp(40px, 4.2vw, 58px);
+}
+
+.debt-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 18px;
+}
+
+.debt-side {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.debt-workbench .debt-ledger {
+  padding: 16px 18px 12px;
+}
+
+.debt-workbench .debt-ledger-head {
+  padding-bottom: 6px;
+}
+
+.debt-workbench .debt-ledger-head h2 {
+  margin-top: 4px;
+  font-size: 24px;
+}
+
+.debt-workbench .debt-tools {
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.debt-workbench .debt-tools .text-button {
+  font-size: 10.5px;
+}
+
+.debt-workbench .debt-columns-head {
+  padding: 4px 0;
+}
+
+.debt-workbench .debt-row {
+  min-height: 42px;
+  padding: 2px 0;
+}
+
+.debt-workbench .debt-name input {
+  padding: 4px 0;
+  font-size: 13px;
+}
+
+.debt-workbench .debt-field input {
+  padding: 4px 0;
+  font-size: 12.5px;
+}
+
+.debt-workbench .debt-extra {
+  margin-top: 9px;
+  padding: 8px 0 2px;
+}
+
+.debt-workbench .debt-extra-copy p {
+  display: none;
+}
+
+.debt-workbench .debt-extra .money-field input {
+  padding: 5px 0;
+  font-size: 15px;
+}
+
+.debt-workbench .debt-extra-range {
+  margin-top: 0;
+}
+
+.debt-workbench .debt-extra-range input[type="range"] {
+  height: 18px;
+  margin-top: 2px;
+}
+
+.debt-workbench .debt-extra-range .range-scale {
+  margin-top: -4px;
+  font-size: 8px;
+}
+
+.debt-workbench .debt-ledger-note {
+  display: none;
+}
+
+.debt-workbench .debt-verdict {
+  position: static;
+  padding: 18px 20px;
+  box-shadow: 7px 7px 0 var(--citrus);
+}
+
+.debt-workbench .debt-verdict h2 {
+  font-size: 28px;
+}
+
+.debt-workbench .debt-sentence {
+  margin-top: 8px;
+  font-size: 10.5px;
+}
+
+.debt-workbench .debt-score {
+  margin-top: 10px;
+  padding-top: 9px;
+}
+
+.debt-workbench .debt-score-main strong {
+  font-size: 40px;
+}
+
+.debt-workbench .debt-score-side strong {
+  font-size: 12.5px;
+}
+
+.debt-workbench .debt-race {
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
+.debt-workbench .debt-race-row + .debt-race-row {
+  margin-top: 6px;
+}
+
+.debt-workbench .debt-race-name {
+  font-size: 9.5px;
+}
+
+.debt-workbench .debt-race-bar {
+  height: 14px;
+  margin-top: 3px;
+}
+
+.debt-workbench .debt-saving {
+  margin-top: 8px;
+  font-size: 9.5px;
+}
+
+.debt-workbench #debt-compare-wrap {
+  min-width: 0;
+}
+
+.debt-workbench .debt-compare {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.debt-workbench .debt-compare-head {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+}
+
+.debt-workbench .debt-compare-head h2 {
+  margin-top: 4px;
+  font-size: 30px;
+}
+
+.debt-workbench .debt-compare-head p:not(.kicker) {
+  margin-top: 4px;
+  max-width: 70ch;
+  font-size: 11px;
+}
+
+.debt-workbench .debt-compare-side {
+  padding-left: 14px;
+}
+
+.debt-workbench .debt-compare-side strong {
+  font-size: 28px;
+}
+
+.debt-workbench .debt-legend {
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 7px 0;
+}
+
+.debt-workbench .debt-legend-list {
+  gap: 4px 14px;
+}
+
+.debt-workbench .debt-legend-note {
+  display: none;
+}
+
+.debt-workbench .debt-readout {
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 1px 16px;
+  margin-top: 10px;
+  padding: 9px 13px;
+}
+
+.debt-workbench .debt-readout strong {
+  font-size: 20px;
+}
+
+.debt-workbench .debt-readout p {
+  margin-top: 2px;
+  font-size: 9.5px;
+}
+
+.debt-workbench .debt-charts {
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.debt-workbench .debt-chart-card {
+  padding: 11px 12px 8px;
+}
+
+.debt-workbench .debt-chart-head h3 {
+  font-size: 21px;
+}
+
+.debt-workbench .debt-chart-figure strong {
+  font-size: 22px;
+}
+
+.debt-workbench .debt-chart-wrap {
+  margin-top: 1px;
+}
+
+.debt-workbench .debt-chart-foot {
+  padding-top: 5px;
+  font-size: 8.5px;
+}
+
+.debt-workbench .debt-compare-foot {
+  margin-top: 8px;
+  font-size: 8.5px;
+}
+
+@media (max-width: 1100px) {
+  .debt-workbench {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  }
+}
+
+@media (max-width: 960px) {
+  .debt-workbench {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .debt-side {
+    grid-template-columns: 1fr;
+  }
+
+  .debt-workbench .debt-verdict {
+    max-width: none;
+  }
+
+  .debt-workbench .debt-charts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .page-intro-tool h1 {
+    font-size: clamp(36px, 9.6vw, 46px);
+    max-width: 18ch;
+  }
+
+  .debt-workbench {
+    margin-top: 16px;
+  }
+
+  .debt-workbench .debt-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .debt-workbench .debt-verdict {
+    padding: 18px;
+  }
+
+  .debt-workbench .debt-ledger {
+    padding: 16px 15px 12px;
+  }
+}
+
+/* the payoff legend lives in the header, and the hover readout is one line */
+.debt-workbench .debt-compare-head {
+  grid-template-columns: minmax(0, 1fr) 128px;
+  gap: 12px;
+}
+
+.debt-workbench .debt-legend {
+  display: block;
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.debt-workbench .debt-legend-list {
+  gap: 3px 12px;
+}
+
+.debt-workbench .debt-legend-list li {
+  gap: 5px;
+  font-size: 9px;
+}
+
+.debt-workbench .debt-legend-list strong {
+  font-size: 9px;
+}
+
+.debt-workbench .debt-legend-name {
+  max-width: 13ch;
+}
+
+.debt-workbench .debt-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 13px;
+}
+
+.debt-workbench .debt-readout-kicker {
+  flex: none;
+  margin: 0;
+}
+
+.debt-workbench .debt-readout strong {
+  flex: none;
+  font-size: 18px;
+  white-space: nowrap;
+}
+
+.debt-workbench .debt-readout p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 9.5px;
+}
+
+@media (max-width: 760px) {
+  .debt-workbench .debt-compare-head {
+    grid-template-columns: 1fr;
+  }
+
+  .debt-workbench .debt-legend-list li {
+    font-size: 9px;
+  }
+
+  .debt-workbench .debt-readout {
+    display: block;
+  }
+
+  .debt-workbench .debt-readout strong {
+    display: block;
+    white-space: normal;
+    margin: 2px 0 2px;
+  }
+
+  .debt-workbench .debt-readout p {
+    white-space: normal;
+    overflow: visible;
+  }
+}
+
+.debt-workbench .debt-chart-card {
+  padding-bottom: 4px;
+}
+
+.debt-workbench .debt-chart-foot {
+  padding-top: 3px;
+}
+
+.debt-workbench .debt-compare-foot {
+  margin-top: 6px;
+}
+
+/* keep the dollar sign beside the number in the debt ledger */
+.debt-workbench .debt-field .money-field {
+  justify-content: flex-end;
+}
+
+.debt-workbench .debt-field input {
+  width: auto;
+  min-width: 3ch;
+  max-width: 8ch;
+  field-sizing: content;
+  flex: none;
+}
+
+.debt-workbench .debt-extra .money-field input {
+  width: auto;
+  min-width: 2.5ch;
+  field-sizing: content;
+}
+
+@media (max-width: 760px) {
+  .debt-workbench .debt-field .money-field {
+    justify-content: flex-start;
+  }
+
+  .debt-workbench .debt-field input {
+    width: auto;
+    min-width: 3ch;
+  }
+}
+
+/* small progress-ring labels, light and dark */
+.mini-ring-value {
+  font-family: var(--serif);
+  font-size: 26px;
+  fill: var(--ink);
+  letter-spacing: -.03em;
+}
+
+.mini-ring-label {
+  font-family: var(--sans);
+  font-size: 8.5px;
+  fill: var(--muted);
+}
+
+.sf-summary .mini-ring-value {
+  fill: var(--paper);
+}
+
+.sf-summary .mini-ring-label {
+  fill: rgb(var(--paper-rgb) / .62);
+}
+
+/* the yearly amount sits next to its dollar sign */
+.sf-amount .money-field input {
+  width: auto;
+  min-width: 3ch;
+  field-sizing: content;
+}
+
+.sf-amount .money-field input {
+  text-align: left;
+}
+
+.sf-month span {
+  font-size: 9.5px;
+}
+
+@media (max-width: 760px) {
+  .sf-month span {
+    font-size: 9px;
+  }
+}
+
+.debt-workbench .debt-compare-foot {
+  margin-top: 18px;
+}

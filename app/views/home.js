@@ -7,6 +7,7 @@ import { arrow, escape, pageIntro, shelfMark, sourceTag, statBlock } from '../ui
 import { miniLine } from '../charts.js';
 import { moneyFlow, mountMoneyFlow } from '../flow.js';
 import { animateValue, countOnReveal } from '../motion.js';
+import { toolsEntry } from './tools-entry.js';
 
 const sample = calculate(DEFAULT_PLAN);
 
@@ -89,6 +90,8 @@ export function homeView() {
 
   ${moneyFlow(sample, DEFAULT_PLAN)}
 
+  ${toolsEntry()}
+
   <section class="national-strip" aria-labelledby="national-title">
     <div class="strip-head">
       <h2 id="national-title">The national ledger</h2>
@@ -165,20 +168,32 @@ export function homeView() {
         <span class="contents-copy">An emergency fund sized to your essentials, plus a named goal with a date you can see.</span>
         <span class="contents-link">${arrow()}</span>
       </a>
-      <a class="contents-row" href="#/insights">
+      <a class="contents-row" href="#/debt">
         <span class="contents-num">04</span>
+        <span class="contents-title">Order the debt payoff</span>
+        <span class="contents-copy">Snowball or avalanche on your own balances, with two stacked curves and the interest each order costs.</span>
+        <span class="contents-link">${arrow()}</span>
+      </a>
+      <a class="contents-row" href="#/sinking">
+        <span class="contents-num">05</span>
+        <span class="contents-title">Divide the yearly bills</span>
+        <span class="contents-copy">Insurance, travel, repairs and December, each divided by twelve and tracked month by month.</span>
+        <span class="contents-link">${arrow()}</span>
+      </a>
+      <a class="contents-row" href="#/insights">
+        <span class="contents-num">06</span>
         <span class="contents-title">Read the data</span>
         <span class="contents-copy">Five sourced numbers, three charts, and what they mean for a real household budget.</span>
         <span class="contents-link">${arrow()}</span>
       </a>
       <a class="contents-row" href="#/method">
-        <span class="contents-num">05</span>
+        <span class="contents-num">07</span>
         <span class="contents-title">Check the method</span>
         <span class="contents-copy">The arithmetic, the definitions, the source register, the limits, and where your numbers go.</span>
         <span class="contents-link">${arrow()}</span>
       </a>
       <a class="contents-row contents-row-note" href="#/method#data">
-        <span class="contents-num">06</span>
+        <span class="contents-num">08</span>
         <span class="contents-title">Use a figure with confidence</span>
         <span class="contents-copy">Every statistic is dated and attributed. Averages are labelled as averages; medians as medians.</span>
         <span class="contents-link">${arrow()}</span>

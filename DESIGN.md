@@ -100,7 +100,13 @@ Used for amounts in rows, source years, axis values and the ledger totals. It is
 
 **What-if cards.** Three rectangular toggles on the plan page, one per scenario, with a 2px top rule that turns cobalt when active. The result panel is an `--ink` block: before and after figures side by side, two thin comparison bars, the monthly delta and the yearly pace. A single text button resets every what-if; it is disabled when none is on. Numbers count from the old value to the new one in 620ms.
 
-**Search and the phone menu.** Native `<dialog>` elements own focus trapping and Escape. The search sheet is a paper panel with a hard offset shadow; results are a listbox with a real `aria-activedescendant` selection, covering pages, plan lines, tools and published figures. The phone menu is a paper sheet of six numbered destinations, with the search as its last control.
+**Tools menu.** The masthead keeps six destinations plus one `Tools` disclosure: a 346px paper panel, hairline rows and a cobalt number per tool, opening under the trigger with `aria-expanded` and closing on Escape, outside click or focus leaving the group. The two round-three tools live there, on the home page as cards, in the footer, in the eight-row phone menu and in search.
+
+**Debt payoff workbench.** Two to four balance rows (name, balance, APR, minimum), an extra-payment number paired with a slider, and a dark verdict panel with a citrus offset. The right column stacks two hand-written SVG balance curves on one month scale: each debt is a band, the top edge is the whole balance, and a tangerine dashed rule marks the clear month. Snowball is one card, avalanche the other; the cheaper order carries the `Recommended` tag and a 5px citrus offset. Hovering or focusing a curve moves a dotted cursor and fills a one-line readout with the month, what is left, interest paid and the gap between the two orders. At 360px the curve gets a taller viewBox so it reads as a curve, not a strip; the two cards stack vertically.
+
+**Sinking funds.** Three to six yearly bills, each a paper card with an editable name and amount, a 116px progress ring, the monthly set-aside and the amount funded. Twelve month checkboxes (J F M A M J J A S O N D) sit in one row on desktop and two rows of six on a phone; a tick moves that card's ring and the dark summary band's 132px citrus ring. `Mark all` and `Clear` are real resets. The summary states the monthly total, the yearly commitments, what is funded and what is left, all from the same `sinkingSummary()` as the cards.
+
+**Search and the phone menu.** Native `<dialog>` elements own focus trapping and Escape. The search sheet is a paper panel with a hard offset shadow; results are a listbox with a real `aria-activedescendant` selection, covering pages, plan lines, tools and published figures. The phone menu is a paper sheet of eight numbered destinations, with the search as its last control.
 
 **Export and print.** The plan exports a real CSV built from the same `calculate()` call as the ledger (income, every line, totals, rates, emergency fund, goal, notes) and prints through a quiet `@media print` stylesheet: no masthead, navigation, footer, buttons or what-ifs; a two-column ledger, a print-only header and a boxed result panel.
 
@@ -117,6 +123,7 @@ Used for amounts in rows, source years, axis values and the ledger totals. It is
 - Line lengths: body 52–68ch; lede 68ch; source/caption 28–44ch.
 - The page intro is compact (`36px` top, `24px` bottom) so a tool is visible in the first 900px viewport.
 - The plan page uses two ledger columns (money in + fixed | flexible) to keep the tool above the fold; the result panel is sticky on desktop.
+- The debt page is a workbench, not a long form: ledger and verdict on the left, the two payoff curves stacked on the right, so the whole tool fits a 1280×900 view. The sinking page keeps the summary band full width and the bills in a two-column card grid.
 - The breakdown page is two chart panels side by side, then a full-width national trend, then the BLS composition panel.
 - Whitespace is structural: a blank half-column is allowed; a decorative card is not.
 
@@ -145,7 +152,8 @@ There is no soft box-shadow in the system. Nothing floats.
 
 - **Page load:** one 550ms rise of the hero copy and sample card, 80ms apart. Page content fades 320ms. Nothing else animates on load.
 - **Live tools:** input → result is immediate. Chart widths and ring arcs transition at 300–350ms with `cubic-bezier(.2,.7,.2,1)`. A figure counts up once, from zero or the previous value, when it first appears (620–720ms); typing never re-runs the count. The money stream draws in from the income side (850ms) the first time it is at least a quarter in view, through an `IntersectionObserver`; the mobile segmented bars use the same observer with a clip-path reveal. Published national figures count up when their row enters view.
-- **Hover:** links underline, buttons lift 1px, the arrow shifts 3px, the contents row gains a paper background and 12px inset. All 140–180ms.
+- **Hover:** links underline, buttons lift 1px, the arrow shifts 3px, the contents row gains a paper background and 12px inset. All 140–180ms. A payoff curve moves its cursor and updates the readout on the same pass; the two charts share one month scale so the comparison never jumps.
+- **Sinking funds:** a month tick updates the card ring and the summary ring immediately; the arcs are plain SVG `stroke-dasharray`, so they print and scale with the page.
 - **Focus:** 2px tangerine outline, 3px offset, everywhere.
 - **Reduced motion:** all animations and transitions collapse to 0.001ms; smooth scroll is disabled; the stream is drawn complete and counts land on their final value immediately.
 - **No** blur filters, no animated gradients, no custom cursor, no attention-seeking marquee.
@@ -186,7 +194,7 @@ There is no soft box-shadow in the system. Nothing floats.
 **Breakpoints**
 - `1120px`: tighter gutters, smaller result donut.
 - `960px`: hero to one column; stat strip to 2×2; plan, breakdown and goals to one column; result panel stops being sticky.
-- `760px`: mobile chrome — 62px bar, search and menu buttons, five-tab bottom nav, single-column ledger, 44px rows, chart stack, 16ch page-title max, 20px gutters. Below 1120px the money stream becomes two segmented bars with labelled keys; at 760px the plan toolbar controls grow to 44px.
+- `760px`: mobile chrome — 62px bar, search and menu buttons, five-tab bottom nav, single-column ledger, 44px rows, chart stack, 16ch page-title max, 20px gutters. The `Tools` menu collapses into the eight-row phone sheet. The debt workbench becomes one column and its two curves stack as portrait cards; sinking funds go to one card per row and six month ticks per line. Below 1120px the money stream becomes two segmented bars with labelled keys; at 760px the plan toolbar controls grow to 44px.
 - `390px`: hints hidden in the ledger; sample rows tightened.
 
 **Touch and readability**
@@ -197,4 +205,4 @@ There is no soft box-shadow in the system. Nothing floats.
 - No page at 390px has horizontal overflow; the footer stacks and the source list collapses to one column.
 
 **Evidence**
-Screenshots at 1280×1280 (home), 1280×900 (plan and breakdown) and 390×844 (goals) are in `screenshots/`; `shots.json` names the route and viewport of each. The first by name is the home hero with the money stream.
+Screenshots at 1280×1280 (home, hero and money stream), 1280×900 (plan), 1280×900 (debt payoff workbench, with both stacked curves) and 390×844 (goals on a phone) are in `screenshots/`; `shots.json` names the route and viewport of each. The first by name is the cover: the home hero with the money stream.
