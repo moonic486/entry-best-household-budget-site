@@ -193,8 +193,8 @@ There is no soft box-shadow in the system. Nothing floats.
 - Buttons ≥42px high, nav targets ≥58px, ledger rows ≥44px on mobile.
 - Body ≥15.5px on mobile; source text ≥9px.
 - The plan page keeps a fixed “left over” bar above the bottom nav so the live result is visible while the form is being edited.
-- Charts are SVG with a viewBox; they scale without a horizontal scrollbar. The breakdown donut caps at 260px and bars keep 11.5px labels. The money stream swaps to the segmented bars at 760px; the search sheet and menu become full-height paper panels.
+- Charts are SVG with a viewBox; they scale without a horizontal scrollbar. The breakdown donut caps at 260px and bars keep 11.5px labels. The money stream swaps to the segmented bars below 1120px; the search sheet and menu become full-height paper panels.
 - No page at 390px has horizontal overflow; the footer stacks and the source list collapses to one column.
 
 **Evidence**
-Screenshots at 1280×1280 (home and plan), 1280×900 (breakdown) and 390×844 (goals) are in `screenshots/`; `shots.json` names the route and viewport of each. The first by name is the home hero with the money stream.
+Screenshots at 1280×1280 (home), 1280×900 (plan and breakdown) and 390×844 (goals) are in `screenshots/`; `shots.json` names the route and viewport of each. The first by name is the home hero with the money stream.
