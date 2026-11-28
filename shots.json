@@ -1,0 +1,6 @@
+[
+  { "file": "1-plan.png", "path": "#/plan", "viewport": { "width": 1280, "height": 900 } },
+  { "file": "2-home.png", "path": "#/", "viewport": { "width": 1280, "height": 900 } },
+  { "file": "3-breakdown.png", "path": "#/breakdown", "viewport": { "width": 1280, "height": 900 } },
+  { "file": "4-goals-phone.png", "path": "#/goals", "viewport": { "width": 390, "height": 844 }, "scroll": ".fund-panel" }
+]
