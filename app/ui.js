@@ -50,8 +50,11 @@ export function shelfMark(className = 'shelf-mark') {
 }
 
 export function statBlock(stat, formatter) {
+  const count = stat.format === 'money'
+    ? ` data-count="${stat.value}" data-count-format="money"`
+    : ` data-count="${stat.value}" data-count-format="pct"`;
   return `<article class="stat">
-    <p class="stat-value">${formatter(stat.value)}</p>
+    <p class="stat-value"${count}>${formatter(stat.value)}</p>
     <p class="stat-label">${escape(stat.label)}</p>
     <p class="stat-source">${sourceTag(stat.year, stat.source)}</p>
   </article>`;

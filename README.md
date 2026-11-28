@@ -8,14 +8,21 @@
 
 ## Pages
 
-- **Home** (`#/`) — the idea, a live sample household with a trim lever, the national ledger, and a table of contents.
-- **Plan** (`#/plan`) — take-home income, seven fixed lines and six flexible lines. Every keystroke updates the leftover, savings rate, donut, housing check and yearly view. Presets and reset work; the plan saves to this browser.
+- **Home** (`#/`) — the idea, a live sample household with a trim lever, a hand-drawn money stream from take-home to savings and goals, the national ledger, and a table of contents.
+- **Plan** (`#/plan`) — take-home income, seven fixed lines and six flexible lines. Every keystroke updates the leftover, savings rate, donut, housing check and yearly view. Three what-if cards (rent +10%, prices +3%, fewer takeouts) compare before and after live, with one-click reset. Export CSV and Print are real; the plan saves to this browser.
 - **Breakdown** (`#/breakdown`) — hand-written SVG donut, shelf bars and a monthly saving-rate trend. Filter by fixed, flexible, need or want; sort; toggle US average markers; compare with the BLS spending composition.
 - **Goals** (`#/goals`) — an emergency fund sized to your essentials (3–12 month slider), plus a named goal with target, saved, monthly contribution and a projected date. All controls are live and linked to the plan.
 - **Data** (`#/insights`) — five sourced national figures with charts: median household income, the personal saving rate, CPI, renter cost burden and average consumer spending.
 - **Method** (`#/method`) — every formula, what counts as essential, the full source register, limits and privacy.
 
-Every page is linked from the masthead, footer, home contents and in-page links. The site works at 1280px and at 390px.
+Every page is linked from the masthead, footer, home contents and in-page links. Search (`/` or Ctrl/Cmd-K) covers pages, plan lines, tools and published figures; the phone menu is a six-page sheet. The site works at 1280px and at 390px, with a skip link, visible focus, keyboard-readable stream ribbons and a print stylesheet.
+
+## Keyboard and paper
+
+- `Tab` reaches the skip link, the wordmark, every page and tool, the trim lever and each stream ribbon.
+- `/` or `Ctrl/Cmd-K` opens search; arrow keys choose, Enter opens, Escape closes.
+- Each stream ribbon is a focus stop; arrow keys move between streams and the readout updates.
+- On the plan page, **Export CSV** downloads `hutch-plan-YYYY-MM-DD.csv`; **Print** opens the browser's print dialog with the quiet plan layout.
 
 ## Run it
 
@@ -51,7 +58,7 @@ The full register, retrieval date and limits are on `#/method`. The 2015–2023 
 
 | | |
 |---|---|
-| ![Plan the month](screenshots/1-plan.png) | ![Home](screenshots/2-home.png) |
+| ![Home and the money stream](screenshots/1-home.png) | ![Plan the month](screenshots/2-plan.png) |
 | ![Breakdown](screenshots/3-breakdown.png) | ![Goals on a phone](screenshots/4-goals-phone.png) |
 
 ## Licence

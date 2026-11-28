@@ -5,6 +5,8 @@ import { money, pct } from '../format.js';
 import { calculate } from '../calc.js';
 import { arrow, escape, pageIntro, shelfMark, sourceTag, statBlock } from '../ui.js';
 import { miniLine } from '../charts.js';
+import { moneyFlow, mountMoneyFlow } from '../flow.js';
+import { animateValue, countOnReveal } from '../motion.js';
 
 const sample = calculate(DEFAULT_PLAN);
 
@@ -84,6 +86,8 @@ export function homeView() {
       </div>
     </aside>
   </section>
+
+  ${moneyFlow(sample, DEFAULT_PLAN)}
 
   <section class="national-strip" aria-labelledby="national-title">
     <div class="strip-head">
@@ -184,9 +188,12 @@ export function homeView() {
 }
 
 export function mountHome() {
+  const flowCleanup = mountMoneyFlow(sample, DEFAULT_PLAN);
+  const countCleanup = countOnReveal();
   const slider = document.getElementById('trim');
-  if (!slider) return;
+  if (!slider) return () => { flowCleanup(); countCleanup(); };
   const state = { trim: 0 };
+  let cancelCount = () => {};
   const update = () => {
     state.trim = Number(slider.value);
     const next = trimmedState(state.trim);
@@ -213,6 +220,28 @@ export function mountHome() {
           : `A ${state.trim}% trim frees ${money(next.cut)} a month — ${money(next.cut * 12)} a year, without touching the roof.`;
     }
   };
-  slider.addEventListener('input', update);
+  slider.addEventListener('input', () => {
+    cancelCount();
+    update();
+  });
   update();
+  const cancelLeft = animateValue(document.getElementById('home-left'), sample.left, {
+    from: 0,
+    format: money,
+    duration: 720,
+    label: `${money(sample.left)} left over each month`,
+  });
+  const cancelYear = animateValue(document.getElementById('home-year'), sample.left * 12, {
+    from: 0,
+    format: (value) => `${money(value)} a year`,
+    duration: 720,
+  });
+  cancelCount = () => {
+    cancelLeft();
+    cancelYear();
+  };
+  return () => {
+    flowCleanup();
+    countCleanup();
+  };
 }

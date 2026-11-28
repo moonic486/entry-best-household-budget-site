@@ -7,6 +7,9 @@ import { calculate, statusOf } from '../calc.js';
 import { applyPreset, plan, resetPlan, setIncome, setValue, subscribe } from '../store.js';
 import { arrow, escape, ledgerRow, pageIntro, sectionHead } from '../ui.js';
 import { donut } from '../charts.js';
+import { scenariosView, mountScenarios } from '../scenarios.js';
+import { downloadCsv } from '../export.js';
+import { animateValue } from '../motion.js';
 
 function planDonut(result) {
   const top = result.byCategory.slice(0, 4);
@@ -71,17 +74,23 @@ export function planView() {
     (preset) => `<option value="${preset.id}"${preset.id === (plan.presetId ?? 'sample') ? ' selected' : ''}>${escape(preset.label)}</option>`,
   ).join('') + `<option value="custom"${plan.presetId === 'custom' ? ' selected' : ''}>Custom plan</option>`;
 
-  return `${pageIntro(
+  return `<div class="print-only print-head"><span>Hutch · household plan</span><span>${new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span></div>
+  ${pageIntro(
     'The monthly ledger',
     'Your month, on one shelf.',
     `Start with what actually lands in the account. Every change here is live: the donut, the rate and the
      housing check all read from the same arithmetic.`,
-    `<div class="plan-toolbar">
+    `<div class="plan-toolbar" id="plan-tools">
       <label class="select-label" for="preset">Start from
         <select id="preset">${presetOptions}</select>
       </label>
       <button class="text-button" type="button" id="reset-plan">Reset to sample</button>
+      <span class="plan-tool-sep" aria-hidden="true"></span>
+      <button class="text-button tool-button" type="button" id="export-csv">Export CSV</button>
+      <button class="text-button tool-button" type="button" id="print-plan">Print</button>
+      <a class="text-button tool-button" href="#/plan#scenarios">What if?</a>
       <span class="save-state" id="save-state" aria-live="polite">Saved in this browser</span>
+      <span class="sr-only" id="export-status" aria-live="polite"></span>
     </div>`,
   )}
   <section class="plan-layout">
@@ -171,6 +180,7 @@ export function planView() {
     <strong id="m-left">${money(result.left)}</strong>
     <span id="m-rate">${pct(result.savingsRate, 1)} saved</span>
   </div>
+  ${scenariosView()}
   <section class="plan-close">
     <div>
       <p class="kicker">What next</p>
@@ -189,8 +199,13 @@ export function mountPlan() {
   const reset = document.getElementById('reset-plan');
   const save = document.getElementById('save-plan');
   const saveState = document.getElementById('save-state');
+  const exportButton = document.getElementById('export-csv');
+  const printButton = document.getElementById('print-plan');
+  const exportStatus = document.getElementById('export-status');
+  let firstPaint = true;
+  let cancelCount = () => {};
 
-  const refresh = () => {
+  const refresh = (animate = false) => {
     const result = calculate(plan);
     const status = statusOf(result);
     const set = (id, text) => {
@@ -200,7 +215,19 @@ export function mountPlan() {
     set('sub-income', money(result.income));
     set('sub-fixed', money(result.fixed));
     set('sub-flex', money(result.flexible));
-    set('result-left', money(result.left));
+    if (animate) {
+      cancelCount();
+      cancelCount = animateValue(document.getElementById('result-left'), result.left, {
+        from: 0,
+        format: money,
+        duration: 720,
+        label: `${money(result.left)} left over each month`,
+      });
+    } else {
+      cancelCount();
+      set('result-left', money(result.left));
+    }
+    set('m-left', money(result.left));
     set('result-note', resultNote(result));
     set('metric-rate', pct(result.savingsRate, 1));
     set('metric-housing', pct(result.housingShare, 1));
@@ -210,7 +237,6 @@ export function mountPlan() {
     set('year-left', money(result.annualLeft));
     set('year-months', ((result.annualLeft) / Math.max(1, result.essential)).toFixed(1));
     set('year-rate', pct(result.savingsRate, 1));
-    set('m-left', money(result.left));
     set('m-rate', `${pct(result.savingsRate, 1)} saved`);
 
     const statusNode = document.getElementById('result-status');
@@ -263,7 +289,31 @@ export function mountPlan() {
     });
   }
 
-  const unsubscribe = subscribe(refresh);
-  refresh();
-  return unsubscribe;
+  if (exportButton) {
+    exportButton.addEventListener('click', () => {
+      try {
+        const file = downloadCsv(plan);
+        if (exportStatus) exportStatus.textContent = `CSV downloaded: ${file.name}`;
+      } catch {
+        if (exportStatus) exportStatus.textContent = 'The browser blocked the download. Use Print instead.';
+      }
+    });
+  }
+
+  if (printButton) {
+    printButton.addEventListener('click', () => {
+      if (exportStatus) exportStatus.textContent = 'Opening the print dialog.';
+      window.print();
+    });
+  }
+
+  const scenarioCleanup = mountScenarios();
+  const unsubscribe = subscribe(() => refresh(false));
+  refresh(firstPaint);
+  firstPaint = false;
+
+  return () => {
+    unsubscribe();
+    scenarioCleanup();
+  };
 }

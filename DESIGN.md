@@ -96,6 +96,14 @@ Used for amounts in rows, source years, axis values and the ledger totals. It is
 
 **Charts.** Hand-written SVG in the page. Donut segments use butt caps with a 2.4px gap; shelf bars sit on a `--track` plank; benchmarks are a hollow diamond on a dashed rule. Axis text is 9.5px Lato; the one number that matters is set in the display serif.
 
+**Money stream.** A hand-written sankey, not a chart library. Three columns — take-home, where it goes, then the leftover — with three fanned ribbons into fixed costs, flexible spending and the leftover, and a smaller pair into the emergency fund and the named goal. Ribbons are flat colour at 88% opacity, with 4px source gaps and 18px destination gaps; the curves are cubic. Every ribbon is a tab stop and a hover target: the readout at the top right swaps to its amount, share and a plain sentence. Below 1120px the same model becomes two labelled segmented bars, not a squeezed drawing.
+
+**What-if cards.** Three rectangular toggles on the plan page, one per scenario, with a 2px top rule that turns cobalt when active. The result panel is an `--ink` block: before and after figures side by side, two thin comparison bars, the monthly delta and the yearly pace. A single text button resets every what-if; it is disabled when none is on. Numbers count from the old value to the new one in 620ms.
+
+**Search and the phone menu.** Native `<dialog>` elements own focus trapping and Escape. The search sheet is a paper panel with a hard offset shadow; results are a listbox with a real `aria-activedescendant` selection, covering pages, plan lines, tools and published figures. The phone menu is a paper sheet of six numbered destinations, with the search as its last control.
+
+**Export and print.** The plan exports a real CSV built from the same `calculate()` call as the ledger (income, every line, totals, rates, emergency fund, goal, notes) and prints through a quiet `@media print` stylesheet: no masthead, navigation, footer, buttons or what-ifs; a two-column ledger, a print-only header and a boxed result panel.
+
 **Dark panels.** The goal planner, the formula panel and the manifesto band use `--ink`; the insight and method closing panels use `--cobalt-deep`. Text is paper at 62–78% for secondary copy.
 
 ---
@@ -136,12 +144,12 @@ There is no soft box-shadow in the system. Nothing floats.
 **Level:** L1 — polished static with action-driven motion. No scroll-jacking, no parallax, no scroll-triggered reveal stack.
 
 - **Page load:** one 550ms rise of the hero copy and sample card, 80ms apart. Page content fades 320ms. Nothing else animates on load.
-- **Live tools:** input → result is immediate. Chart widths and ring arcs transition at 300–350ms with `cubic-bezier(.2,.7,.2,1)`. Numbers do not count up; they are true immediately.
+- **Live tools:** input → result is immediate. Chart widths and ring arcs transition at 300–350ms with `cubic-bezier(.2,.7,.2,1)`. A figure counts up once, from zero or the previous value, when it first appears (620–720ms); typing never re-runs the count. The money stream draws in from the income side (850ms) the first time it is at least a quarter in view, through an `IntersectionObserver`; the mobile segmented bars use the same observer with a clip-path reveal. Published national figures count up when their row enters view.
 - **Hover:** links underline, buttons lift 1px, the arrow shifts 3px, the contents row gains a paper background and 12px inset. All 140–180ms.
 - **Focus:** 2px tangerine outline, 3px offset, everywhere.
-- **Reduced motion:** all animations and transitions collapse to 0.001ms; smooth scroll is disabled.
+- **Reduced motion:** all animations and transitions collapse to 0.001ms; smooth scroll is disabled; the stream is drawn complete and counts land on their final value immediately.
 - **No** blur filters, no animated gradients, no custom cursor, no attention-seeking marquee.
-- The one playful moment is the “trim flexible spending” lever on the home sample: it shortens the planks and raises the left-over figure, with the yearly number changing beside it.
+- The playful moments are the “trim flexible spending” lever on the home sample, the fanned money stream, and the three what-if cards. Each changes a figure the household can act on; none is decoration.
 
 ---
 
@@ -178,15 +186,15 @@ There is no soft box-shadow in the system. Nothing floats.
 **Breakpoints**
 - `1120px`: tighter gutters, smaller result donut.
 - `960px`: hero to one column; stat strip to 2×2; plan, breakdown and goals to one column; result panel stops being sticky.
-- `760px`: mobile chrome — 62px bar, five-tab bottom nav, single-column ledger, 44px rows, chart stack, 16ch page-title max, 20px gutters.
+- `760px`: mobile chrome — 62px bar, search and menu buttons, five-tab bottom nav, single-column ledger, 44px rows, chart stack, 16ch page-title max, 20px gutters. Below 1120px the money stream becomes two segmented bars with labelled keys; at 760px the plan toolbar controls grow to 44px.
 - `390px`: hints hidden in the ledger; sample rows tightened.
 
 **Touch and readability**
 - Buttons ≥42px high, nav targets ≥58px, ledger rows ≥44px on mobile.
 - Body ≥15.5px on mobile; source text ≥9px.
 - The plan page keeps a fixed “left over” bar above the bottom nav so the live result is visible while the form is being edited.
-- Charts are SVG with a viewBox; they scale without a horizontal scrollbar. The breakdown donut caps at 260px and bars keep 11.5px labels.
+- Charts are SVG with a viewBox; they scale without a horizontal scrollbar. The breakdown donut caps at 260px and bars keep 11.5px labels. The money stream swaps to the segmented bars at 760px; the search sheet and menu become full-height paper panels.
 - No page at 390px has horizontal overflow; the footer stacks and the source list collapses to one column.
 
 **Evidence**
-Screenshots at 1280×900 and 390×844 are in `screenshots/`; `shots.json` names the route and viewport of each.
+Screenshots at 1280×1280 (home and plan), 1280×900 (breakdown) and 390×844 (goals) are in `screenshots/`; `shots.json` names the route and viewport of each. The first by name is the home hero with the money stream.

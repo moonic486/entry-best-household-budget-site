@@ -7,8 +7,10 @@ import { goalsView, mountGoals } from './views/goals.js';
 import { insightsView } from './views/insights.js';
 import { methodView } from './views/method.js';
 import { arrow } from './ui.js';
+import { mountChrome } from './search.js';
 
 const app = document.getElementById('app');
+const chrome = mountChrome();
 
 const routes = {
   '': { view: homeView, mount: mountHome, title: 'A household budget, kept like a cupboard', nav: 'home' },
@@ -53,6 +55,7 @@ function missingView() {
 
 function render(options = {}) {
   window.__shotReady = false;
+  chrome.closeAll();
   const { path, anchor } = parseHash();
   const route = routes[path];
   if (typeof cleanup === 'function') cleanup();
@@ -73,8 +76,18 @@ function render(options = {}) {
   if (anchor) {
     window.requestAnimationFrame(() => {
       const target = document.getElementById(anchor);
-      if (target) target.scrollIntoView({ block: 'start' });
+      if (target) {
+        target.classList.add('is-found');
+        target.scrollIntoView({ block: 'start' });
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        window.setTimeout(() => target.classList.remove('is-found'), 1800);
+      } else if (options.focusMain) {
+        app.focus({ preventScroll: true });
+      }
     });
+  } else if (options.focusMain) {
+    window.requestAnimationFrame(() => app.focus({ preventScroll: true }));
   }
 
   const finish = () => {
@@ -88,13 +101,13 @@ function render(options = {}) {
   }
 }
 
-window.addEventListener('hashchange', () => render());
+window.addEventListener('hashchange', () => render({ focusMain: true }));
 window.addEventListener('hutch:refresh', (event) => render({ keepScroll: Boolean(event.detail?.keepScroll) }));
 
 document.getElementById('skip-link')?.addEventListener('click', (event) => {
   event.preventDefault();
-  app.focus();
-  app.scrollIntoView();
+  app.focus({ preventScroll: true });
+  app.scrollIntoView({ block: 'start' });
 });
 
 render();

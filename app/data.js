@@ -30,7 +30,7 @@ export const DEFAULT_PLAN = {
     flexOther: 85,
   },
   emergency: { months: 6, saved: 6200, monthly: 600 },
-  goal: { preset: 'repair', target: 12000, saved: 3500, monthly: 450 },
+  goal: { preset: 'repair', target: 12000, saved: 3500, monthly: 500 },
 };
 
 export const PRESETS = [
